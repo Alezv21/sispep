@@ -5,6 +5,7 @@ import {
   FileText,
   BarChart3,
 } from "lucide-react";
+import { LayoutDashboard } from "lucide-react";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -29,25 +30,30 @@ export default function Layout({ children }: LayoutProps) {
         </div>
 
         <nav className="p-4">
-          <NavLink to="/pacientes" className={linkClass}>
-            <Users size={20} />
-            Pacientes
-          </NavLink>
+            <NavLink to="/dashboard" className={linkClass}>
+                <LayoutDashboard size={20} />
+                Dashboard
+            </NavLink>
 
-          <NavLink to="/sesiones" className={linkClass}>
-            <ClipboardList size={20} />
-            Sesiones
-          </NavLink>
+            <NavLink to="/pacientes" className={linkClass}>
+                <Users size={20} />
+                Pacientes
+            </NavLink>
 
-          <NavLink to="/tests" className={linkClass}>
-            <FileText size={20} />
-            Tests
-          </NavLink>
+            <NavLink to="/sesiones" className={linkClass}>
+                <ClipboardList size={20} />
+                Sesiones
+            </NavLink>
 
-          <NavLink to="/reportes" className={linkClass}>
-            <BarChart3 size={20} />
-            Reportes
-          </NavLink>
+            <NavLink to="/tests" className={linkClass}>
+                <FileText size={20} />
+                Tests
+            </NavLink>
+
+            <NavLink to="/reportes" className={linkClass}>
+                <BarChart3 size={20} />
+                Reportes
+            </NavLink>
         </nav>
       </aside>
 

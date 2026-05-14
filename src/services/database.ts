@@ -16,7 +16,17 @@ export async function getDatabase() {
         motivo_consulta TEXT
       )
     `);
-  }
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS sesiones (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            paciente_id INTEGER NOT NULL,
+            fecha TEXT NOT NULL,
+            estado_emocional TEXT,
+            observaciones TEXT,
+            FOREIGN KEY (paciente_id) REFERENCES pacientes(id)
+        )
+        `);
+    }
 
   return db;
 }
